@@ -10,58 +10,60 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0f10);--ink:light-dark(#111618,#eef3f2);--soft:light-dark(#4d5a5c,#a7b4b2)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
-header{background:#0b3a3e;color:#fff;padding:20px 16px clamp(36px,6vw,64px)}
-header>div{width:min(100%,720px);margin-inline:auto}main{margin-inline:auto}
-header a{display:inline-block;padding-block:10px;color:#fff;font-weight:600}
-h1,h2{font-family:Jost,system-ui,sans-serif;line-height:1.1;text-wrap:balance}
-header h1{font-size:clamp(36px,6vw,56px);margin-block:24px 16px}
-header p{font-size:20px;margin-block:0}
-main{padding:clamp(28px,5vw,52px) 0 72px;width:min(100% - 32px,720px)}
-h2{font-size:26px;margin:1.6em 0 .4em}h2:first-child{margin-top:0}
-p{margin:0 0 1em;text-wrap:pretty}
-main a{color:inherit;overflow-wrap:anywhere}
-ol,ul{margin:0 0 1em;padding-left:1.3em}li{margin-bottom:.5em}
-.checks{list-style:none;padding:0}.checks li{margin:0}
-.checks label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:10px 0;cursor:pointer}
-.checks input{width:22px;height:22px;margin:3px 0 0;accent-color:#0f7a72}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:#0b3a3e;color:#fff;font-weight:600;text-decoration:none}
-@media(prefers-color-scheme:dark){.btn{background:#fff;color:#111618}}
-article+article{border-top:1px solid light-dark(#dde4e3,#243032);margin-top:44px;padding-top:40px}
-article h2{font-size:32px;margin:0 0 .1em}article h3{font:700 20px/1.2 Jost,system-ui,sans-serif;margin:1.5em 0 .4em}
-.soft{color:var(--soft)}
-a:focus-visible{outline:3px solid #7fd6cc;outline-offset:3px}
-</style>
+<meta name="theme-color" content="#0a0c0d">
+<link rel="stylesheet" href="scenes.css">
 </head>
 <body>
-<header><div>
-<a href="./">Back to Sulyap</a>
+<nav aria-label="Main"><a href="./" aria-label="Sulyap home"><svg viewBox="0 0 240 96" aria-hidden="true" focusable="false"><path d="M64 40 A70 70 0 0 1 176 40" fill="none" stroke="#e8b04b" stroke-width="1.6" stroke-linecap="round"/><circle id="navSun" cx="64" cy="40" r="5.5" fill="#e8b04b"/><text x="120" y="86" text-anchor="middle" font-family="Jost,sans-serif" font-weight="400" font-size="46" letter-spacing="3" fill="#f3e9d2">sulyap</text></svg></a><div><a href="./#provinces">Provinces</a><a href="simula.html#try">Make yours</a><a href="updates.html" class="up" aria-current="page">Updates</a><a href="simula.html#join">Join us</a></div></nav>
+<main>
+<section data-scene="arc" class=mid><div>
 <h1>Updates</h1>
 <p>What’s new in Sulyap, newest version first.</p>
-</div></header>
-<main>
-<article>
+</div></section>
+<section data-scene="helix"><div>
 <h2>Simula 1.1</h2>
 <p class="soft"><time datetime="2026-12-27">27 December 2026</time>. Built and being tested. Not on Google Play yet.</p>
-<p><a href="./#try">Try the new looks</a></p>
+<p><a class="btn" href="simula.html#try">Try the new looks</a></p>
 <p>You asked for a black background and complications like heart rate and steps. They’re in, and you choose which ones to use.</p>
-<h3>New</h3>
-<ul>
-<li><b>Complications:</b> heart rate and steps to start, with room for up to four. Swap in battery, notifications and more, or remove them.</li>
-<li><b>Layouts:</b> two complications, four complications, or just the time.</li>
-<li><b>Styles:</b> Normal, Low light, or Neon at night, which glows from 6 pm to 6 am.</li>
-<li><b>Colors:</b> your province’s own color or 16 deep backgrounds, in any province and any style.</li>
-</ul>
-<h3>Redrawn</h3>
-<ul>
-<li><b>Ifugao:</b> the rice terraces now step up the mountainside, with native houses below.</li>
-<li><b>Bohol:</b> wider, rounder Chocolate Hills rising from a plain of trees.</li>
-<li><b>Pangasinan:</b> a clearer paraw, more islets and new trees.</li>
-</ul>
-<h3>Better</h3>
+</div></section>
+<section data-scene="pangasinan"><div>
+<p class="kick">New in 1.1</p>
+<h2>Complications</h2>
+<p>Heart rate and steps to start, with room for up to four. Swap in battery, notifications and more, or remove them.</p>
+</div></section>
+<section data-scene="time"><div>
+<p class="kick">New in 1.1</p>
+<h2>Layouts</h2>
+<p>Two complications, four complications, or just the time.</p>
+</div></section>
+<section data-scene="neon"><div>
+<p class="kick">New in 1.1</p>
+<h2>Styles</h2>
+<p>Normal, Low light, or Neon at night, which glows from 6 pm to 6 am.</p>
+</div></section>
+<section data-scene="wall"><div>
+<p class="kick">New in 1.1</p>
+<h2>Colors</h2>
+<p>Your province’s own color or 16 deep backgrounds, in any province and any style.</p>
+</div></section>
+<section data-scene="ifugao"><div>
+<p class="kick">Redrawn in 1.1</p>
+<h2>Ifugao</h2>
+<p>The rice terraces now step up the mountainside, with native houses below.</p>
+</div></section>
+<section data-scene="bohol"><div>
+<p class="kick">Redrawn in 1.1</p>
+<h2>Bohol</h2>
+<p>Wider, rounder Chocolate Hills rising from a plain of trees.</p>
+</div></section>
+<section data-scene="pangasinan"><div>
+<p class="kick">Redrawn in 1.1</p>
+<h2>Pangasinan</h2>
+<p>A clearer paraw, more islets and new trees.</p>
+</div></section>
+<section data-scene="ring"><div>
+<p class="kick">Better in 1.1</p>
+<h2>The small things</h2>
 <ul>
 <li>Complication text is large enough to read on smaller watches.</li>
 <li>The black background lights only the drawing and text, to go easier on your battery.</li>
@@ -70,10 +72,9 @@ a:focus-visible{outline:3px solid #7fd6cc;outline-offset:3px}
 <li>The sun and moon keep clear of the time, and of the status icon some watches show at the top.</li>
 <li>Low light now stays amber on the always-on display.</li>
 <li>Touching a spot with no complication no longer opens another app.</li>
-<li>On Wear OS 6 and newer, the face fades to the always-on display instead of switching at once.</li>
-</ul>
-</article>
-<article>
+<li>On Wear OS 6 and newer, the face fades to the always-on display instead of switching at once.</li></ul>
+</div></section>
+<section data-scene="helix"><div>
 <h2>Simula 1.0</h2>
 <p class="soft"><time datetime="2026-12-27">27 December 2026</time>. First version, made for testing.</p>
 <ul>
@@ -81,9 +82,13 @@ a:focus-visible{outline:3px solid #7fd6cc;outline-offset:3px}
 <li>A sun that crosses the face from 6 am to 6 pm, and a moon from 6 pm to 6 am.</li>
 <li>A black and white always-on display.</li>
 </ul>
-</article>
+</div></section>
+<section data-scene="wave" class=mid><div>
 <h2>Want something added?</h2>
 <p>Write to <a href="mailto:sulyapfaces@gmail.com?subject=Sulyap%20idea">sulyapfaces@gmail.com</a>. Ideas from people who wear Sulyap shape what comes next.</p>
+<div class="btns"><a class="btn" href="./">Back to the faces</a><a class="btn alt" href="testers.html">Tester guide</a></div>
+</div></section>
 </main>
+<script src="scenes.js"></script>
 </body>
 </html>

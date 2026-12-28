@@ -10,50 +10,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0f10);--ink:light-dark(#111618,#eef3f2);--soft:light-dark(#4d5a5c,#a7b4b2)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
-header{background:#0b3a3e;color:#fff;padding:20px 16px clamp(36px,6vw,64px)}
-header>div{width:min(100%,720px);margin-inline:auto}main{margin-inline:auto}
-header a{display:inline-block;padding-block:10px;color:#fff;font-weight:600}
-h1,h2{font-family:Jost,system-ui,sans-serif;line-height:1.1;text-wrap:balance}
-header h1{font-size:clamp(36px,6vw,56px);margin-block:24px 16px}
-header p{font-size:20px;margin-block:0}
-main{padding:clamp(28px,5vw,52px) 0 72px;width:min(100% - 32px,720px)}
-h2{font-size:26px;margin:1.6em 0 .4em}h2:first-child{margin-top:0}
-p{margin:0 0 1em;text-wrap:pretty}
-main a{color:inherit;overflow-wrap:anywhere}
-.date{color:var(--soft)}
-a:focus-visible{outline:3px solid #7fd6cc;outline-offset:3px}
-</style>
+<meta name="theme-color" content="#0a0c0d">
+<link rel="stylesheet" href="scenes.css">
 </head>
 <body>
-<header><div>
-<a href="./">Back to Sulyap</a>
+<nav aria-label="Main"><a href="./" aria-label="Sulyap home"><svg viewBox="0 0 240 96" aria-hidden="true" focusable="false"><path d="M64 40 A70 70 0 0 1 176 40" fill="none" stroke="#e8b04b" stroke-width="1.6" stroke-linecap="round"/><circle id="navSun" cx="64" cy="40" r="5.5" fill="#e8b04b"/><text x="120" y="86" text-anchor="middle" font-family="Jost,sans-serif" font-weight="400" font-size="46" letter-spacing="3" fill="#f3e9d2">sulyap</text></svg></a><div><a href="./#provinces">Provinces</a><a href="simula.html#try">Make yours</a><a href="updates.html" class="up">Updates</a><a href="simula.html#join">Join us</a></div></nav>
+<main>
+<section data-scene="arc" class=mid><div>
 <h1>Privacy policy</h1>
 <p>Sulyap watch faces do not collect, store or share your personal data.</p>
-</div></header>
-<main>
+</div></section>
+<section data-scene="helix"><div>
 <h2>What this covers</h2>
 <p>This policy covers the Sulyap watch faces for Wear OS, including Sulyap: Simula, and this website.</p>
 <h2>The watch faces</h2>
 <p>They have no ads, accounts, analytics or tracking, and they ask for no permissions. They do not read your health data, location, contacts or notifications.</p>
 <p>Your watch gives the face the time, date, language and 12 or 24-hour setting so it can draw them. The province you pick is saved by your watch. None of this is sent to us.</p>
 <p>You can choose to show complications, such as heart rate, steps, battery or notifications. Your watch, or the app you pick, supplies them and draws them on the face directly. We never receive them. Your watch may ask you to allow some of them.</p>
+</div></section>
+<section data-scene="palawan"><div>
 <h2>Google Play</h2>
 <p>Google handles downloads, reviews and any payments under its own <a href="https://policies.google.com/privacy">privacy policy</a>. It gives us summary figures, such as the number of installs, and crash reports. If you leave a review, we can see it and the name you post it under.</p>
+</div></section>
+<section data-scene="ring"><div>
 <h2>This website</h2>
 <p>We set no cookies and use no analytics here. The site is hosted by GitHub and loads its fonts from Google, so both receive your IP address when you visit.</p>
 <h2>If you email us</h2>
 <p>If you write to us, join as a tester or send artwork, we use your email address and message only to reply and to run that activity. If you become a tester, your email address may be added to the test list in Google Play. Ask us at any time and we will delete them.</p>
+</div></section>
+<section data-scene="batanes"><div>
 <h2>Children</h2>
 <p>We do not knowingly collect personal data from anyone through the watch faces, including children.</p>
 <h2>Changes</h2>
 <p>If this policy changes, we will update this page and the date below.</p>
+</div></section>
+<section data-scene="wave" class=mid><div>
 <h2>Contact</h2>
 <p>Write to <a href="mailto:sulyapfaces@gmail.com">sulyapfaces@gmail.com</a>.</p>
 <p class="date">Last updated 27 December 2026.</p>
+<div class="btns"><a class="btn" href="./">Back to the faces</a><a class="btn alt" href="updates.html">See updates</a></div>
+</div></section>
 </main>
+<script src="scenes.js"></script>
 </body>
 </html>
