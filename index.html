@@ -113,8 +113,9 @@ const lay=()=>{const keep=ready?scrollY/LOOP:0;W=view.clientWidth;H=view.clientH
  const side=!small||H<480;const room=Math.min(...caps.slice(2,8).map(c=>c.offsetTop))-74;BIG=side?Math.min(W*.34,H*.6,480):Math.min(W*.66,H*.38,room-14);PX=side?-W*.22:0;PY=side?(H<480?-4:8):-H/2+68+room/2;fw.style.setProperty("--b",BIG+"px");
  // Ring and wave sit below their words, whatever the screen height.
  const under=(c,d)=>caps[c].offsetTop+caps[c].offsetHeight+d-H/2;YR=Math.max(H*(small?.03:.1),under(1,D*1.2));YW=Math.max(H*(small?.1:.16),under(9,D*1.05+H*.045));if(ready)scrollTo(0,keep*LOOP)};
-// Each shape rests for a while, then blends into the next.
-const goal=()=>{const s=(scrollY/LOOP-MID+base)*K,k=Math.floor(s+.24),f=s+.24-k;return k+(f<.48?0:(f-.48)/.52)},MID=8;
+// Each shape rests for a while, then blends into the next. Stop in between and it settles on the nearest one, so there are always words to read.
+let rest=false,rt=0,mute=-9;const settle=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!touch){rest=true;start()}},260)};
+const goal=()=>{const s=(scrollY/LOOP-MID+base)*K,k=Math.floor(s+.24),f=s+.24-k;const g=k+(f<.48?0:(f-.48)/.52);return rest?Math.round(g):g},MID=8;
 const Z=[0,0,0,0],POSE=[Z,[0,-9,-4,0],Z,Z,Z,Z,Z,Z,[1,32,-16,1],[0,-4,0,0]];
 const draw=()=>{const z=still?Math.round(q):q,k=Math.floor(z),f=z-k,a=m4(k),b=m4(k+1),e=ez(f),P=POSE[a].map((v,j)=>mixn(v,POSE[b][j],e));
  fw.style.transform=`translate3d(${(small?0:-W*.2*P[0]).toFixed(1)}px,${(small?-H*.2*P[0]:0).toFixed(1)}px,0) rotateX(${P[1].toFixed(2)}deg) rotateZ(${P[2].toFixed(2)}deg)`;sh.style.opacity=P[3].toFixed(3);
@@ -131,7 +132,7 @@ const draw=()=>{const z=still?Math.round(q):q,k=Math.floor(z),f=z-k,a=m4(k),b=m4
  const near1=f<.5?a:b;if(near1!==scene){scene=near1;const v=scene-2,pr=v>=0&&v<6;document.body.style.setProperty("--bg",pr?`color-mix(in srgb,${TINT[v]} 22%,#0a0c0d)`:"#0a0c0d");idx.classList.toggle("on",pr||scene===1&&small&&H>=480);ib.forEach((e,j)=>e.setAttribute("aria-current",j===v))}
  const c=f<.26?a:f>.74?b:-1;if(c!==cap){cap=c;caps.forEach((x,j)=>x.classList.toggle("on",j===c))}};
 // Step back to the middle only at rest, so a fast flick is never cut short, or when an end gets close.
-const recenter=()=>{const l=Math.floor(scrollY/LOOP)-MID;if(!l||touch)return;base+=l;scrollTo(0,scrollY-l*LOOP)};
+const recenter=()=>{const l=Math.floor(scrollY/LOOP)-MID;if(!l||touch)return;base+=l;scrollTo(0,scrollY-l*LOOP);mute=scrollY};
 const loop=z=>{const d=Math.min(z-lt,50);lt=z;const g=goal(),mv=Math.abs(g-q)>.0005;q=mv?q+(g-q)*(1-Math.exp(-d/110)):g;if(!paused)t+=d;let sp=false;for(let j=0;j<6;j++)if(spin[j]){spin[j]*=Math.exp(-d/230);if(Math.abs(spin[j])<.3)spin[j]=0;sp=true}draw();if(paused&&!mv&&!sp||document.hidden){on=false;return}requestAnimationFrame(loop)};
 const start=()=>{if(!on&&!document.hidden){on=true;lt=performance.now();requestAnimationFrame(loop)}};
 const NM=["ifugao","pangasinan","bohol","albay","palawan","batanes"],TINT=["#1b3a20","#0b3a3e","#3e2415","#35192c","#063f5a","#1d3354"],idx=document.getElementById("idx"),ib=[...idx.children];
@@ -151,8 +152,8 @@ const play=async(k,what)=>{if(k<0||k>5)return;try{await load()}catch{location.hr
 const first=()=>{const h=location.hash.slice(1),k=NM.indexOf(h);return k>=0?k+2:/^(provinces|story|row)$/.test(h)?1:0};
 history.scrollRestoration="manual";lay();
 const boot=()=>{scrollTo(0,MID*LOOP+first()*LOOP/K);base=0;q=goal();ready=true;draw();start()};boot();document.fonts?.ready.then(lay);addEventListener("load",()=>{if(Math.abs(scrollY-MID*LOOP)>LOOP)boot()});
-addEventListener("scroll",()=>{start();clearTimeout(idle);const p=scrollY/LOOP;if(p<1||p>2*MID)recenter();else idle=setTimeout(recenter,400)},{passive:true});
-addEventListener("touchstart",()=>{touch=true},{passive:true});for(const e of["touchend","touchcancel"])addEventListener(e,()=>{touch=false},{passive:true});
+addEventListener("scroll",()=>{start();if(Math.abs(scrollY-mute)<2){mute=-9;return}mute=-9;rest=false;settle();clearTimeout(idle);const p=scrollY/LOOP;if(p<1||p>2*MID)recenter();else idle=setTimeout(recenter,400)},{passive:true});
+addEventListener("touchstart",()=>{touch=true},{passive:true});for(const e of["touchend","touchcancel"])addEventListener(e,()=>{touch=false;settle()},{passive:true});
 let rw=0;new ResizeObserver(()=>{if(view.clientWidth===rw&&Math.abs(view.clientHeight-H)<2)return;rw=view.clientWidth;lay();draw();start()}).observe(view);
 document.addEventListener("visibilitychange",start);fb.addEventListener("click",()=>{paused=!paused;fb.textContent=paused?"Play":"Pause";start()});
 }
