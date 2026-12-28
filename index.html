@@ -58,6 +58,23 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .btn:active,.pick:active{transform:scale(.97)}
 .btn.alt{background:transparent;color:#fff;border:1.5px solid #ffffff80}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:#f3e9d2}.btn.alt:hover{background:#ffffff1f}.c2 .btn:hover{background:#4a3020}}
+/* scroll scene */
+#flow{height:440svh;background:#0a0c0d;color:#fff}
+.fpin{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));overflow:hidden}
+.fstage{position:absolute;inset:0;perspective:1300px}
+.fworld{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.fworld i{position:absolute;width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);background-size:400% 300%;will-change:transform,opacity}
+.fcap{position:absolute;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .45s ease,transform .6s var(--out),visibility 0s .45s}
+.fcap.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.fcap h2{font-size:clamp(38px,6vw,76px);margin-bottom:.2em}.fcap p{margin:0;font-size:19px;color:#ffffffd9}
+.f1{inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding-inline:5vw;background:radial-gradient(closest-side,#0a0c0de6 30%,#0a0c0d00 72%) center/min(900px,130vw) 460px no-repeat}
+.f2{inset:clamp(24px,7svh,80px) 5vw auto;text-align:center}.f2 p{margin-inline:auto}
+.f3{right:max(5vw,calc(50vw - 620px));top:50%;width:min(36vw,440px);translate:0 -50%}.f3 .btn{margin-top:26px}
+.fshade{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,#0a0c0d00 42%,#0a0c0d 60%)}
+#flowstop{position:absolute;left:max(5vw,16px);bottom:22px;min-height:44px;padding:0 18px;font-size:16px;background:#0a0c0dcc}
+@media(max-width:820px){.f3{inset:auto 5vw 84px;width:auto;translate:none;text-align:center}.f3 p{margin-inline:auto}.f3 .btn{margin-top:18px}
+ .f2{top:13svh}.fshade{background:linear-gradient(#0a0c0d00 34%,#0a0c0d 58%)}#flow{height:380svh}}
+@media(prefers-reduced-motion:reduce){#flow{display:none}}
 /* story */
 /* Animating --dial itself keeps the section, the pin and its fade strip on one colour. */
 @property --dial{syntax:"<color>";inherits:true;initial-value:#0b3a3e}
@@ -84,6 +101,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ch p{color:#ffffffd9;font-size:19px;margin-bottom:.6em}
 .ch .what{font:500 clamp(20px,2.2vw,26px)/1.25 Jost,sans-serif;color:var(--c,#fff)}
 .note{font-size:14px;color:#ffffffc4;text-align:center;padding:8px 16px 48px;margin:0 auto;max-width:none}
+/* endless face row */
+#row{background:#0a0c0d;color:#fff;border-top:1px solid #ffffff24;padding-block:clamp(44px,6vw,84px) clamp(36px,5vw,64px);overflow:hidden}
+.rowhead{max-width:1240px;margin:0 auto 26px;padding-inline:max(5vw,16px);display:flex;align-items:end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.rowhead h2{margin-bottom:.2em}.rowhead p{margin:0;color:#ffffffd9}.rowhead .btn{min-height:44px;padding:0 18px;font-size:16px}
+.belt{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;padding-block:18px 10px;-webkit-user-select:none;user-select:none}
+.belt::-webkit-scrollbar{display:none}.belt.drag{cursor:grabbing}.belt.drag *{pointer-events:none}
+.fcard{flex:none;width:clamp(210px,22vw,290px);padding:0 clamp(14px,1.6vw,22px);border:0;background:none;color:#fff;font:inherit;text-align:center;cursor:pointer;touch-action:pan-x pan-y}
+.fcard .face{box-shadow:0 0 0 6px #1c2123,0 0 0 8px #59656a;transition:transform .25s var(--out)}
+.fcard b{display:block;margin-top:22px;font:600 19px/1.2 Jost,sans-serif}.fcard span{display:block;margin-top:3px;font-size:15px;color:#ffffffc4}
+.fcard:active .face{transform:scale(.97)}.fcard:focus-visible{outline:none}.fcard:focus-visible .face{outline:3px solid var(--teal);outline-offset:12px}
+@media(hover:hover) and (pointer:fine){.fcard:hover .face{transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.fcard .face{transition:none}#rowstop{display:none}}
 /* try a face */
 #try{background:color-mix(in srgb,var(--face,#0b3a3e) 20%,#0a0c0d);color:#fff;border-top:1px solid #ffffff24;transition:background-color .5s ease}
 .try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center}
@@ -182,12 +211,25 @@ footer b{color:#fff;font:700 21px Jost,sans-serif}
   <div class="watch face" id="heroWatch" role="img" aria-label="Sulyap watch face for Pangasinan, showing the time now with heart rate, steps, the Hundred Islands and a paraw sailboat"></div>
  </div>
 </header>
+<section id="flow" aria-labelledby="flowh">
+ <div class="fpin">
+  <div class="fstage" aria-hidden="true"><div class="fworld" id="fworld"></div></div><div class="fshade" id="fshade"></div>
+  <div class="fcap f1"><h2 id="flowh">Six provinces</h2><p>Each one drawn from a real place.</p></div>
+  <div class="fcap f2"><h2>One app</h2><p>Every province is already inside. Switch whenever you like.</p></div>
+  <div class="fcap f3"><h2>Your look</h2><p>3 layouts, 3 styles and 17 colors to mix.</p><a class="btn" href="#try">Make it yours</a></div>
+  <button class="btn alt" type="button" id="flowstop">Pause</button>
+ </div>
+</section>
 <section id="story" aria-label="Simula provinces">
  <div class="story">
   <div class="pin"><div class="stage" id="stage"></div></div>
   <div id="chs"></div>
  </div>
  <p class="note">Simula, from sunrise to night. Times, heart rate and steps are examples.</p>
+</section>
+<section id="row" aria-labelledby="rowh">
+ <div class="rowhead"><div><h2 id="rowh">Pick a face</h2><p>Swipe through, then tap a face to make it yours.</p></div><button class="btn alt" type="button" id="rowstop">Pause</button></div>
+ <div class="belt" id="belt" role="group" aria-label="Sulyap faces"></div>
 </section>
 <section class="band" id="try">
  <div class="wrap try">
@@ -336,6 +378,36 @@ useNow();
 // Coming back to the page, browsers restore the chosen buttons after this runs. Match the watch to them.
 addEventListener("pageshow",()=>{for(const n in pick){const c=sec.querySelector(`input[name=${n}]:checked`);if(c)pick[n]=+c.value}drawTry()});
 
+// Endless face row: five copies of the same six faces. The position quietly steps back by one set, so the row never ends.
+const belt=document.getElementById("belt"),stopB=document.getElementById("rowstop"),COPIES=5;
+const LOOKS=[{prov:0,lay:0,sty:0,col:0,m:444,n:"Two complications"},{prov:1,lay:1,sty:0,col:0,m:608,n:"Four complications"},{prov:2,lay:0,sty:1,col:0,m:810,n:"Low light"},{prov:3,lay:0,sty:0,col:13,m:975,n:"Wine background"},{prov:4,lay:0,sty:2,col:0,m:1230,n:"Neon at night"},{prov:5,lay:2,sty:0,col:0,m:1275,n:"Just the time"}];
+for(const [i,l] of LOOKS.entries()){const p=S6[l.prov],c=document.createElement("button"),day=l.m>=360&&l.m<1080;c.type="button";c.className="fcard";c.dataset.i=i;c.setAttribute("aria-label",`${p.k}, ${l.n}. Open in Make it yours`);
+ const F=mkFace(c,[p.f]);F.look(p,{...l,night:!day});F.time(l.m);put(F.sun,arc((l.m+360)%720/720),l.sty===1?dim("#e0a060",.7):day?p.sun:"#e8eef6",day?13.5:11.25,day?1:0,day?0:2.7,1);
+ c.insertAdjacentHTML("beforeend",`<b>${p.k}</b><span>${l.n}</span>`);belt.append(c)}
+const one=[...belt.children];
+for(let k=1;k<COPIES;k++){const f=document.createDocumentFragment();one.forEach(c=>f.append(c.cloneNode(true)));belt.append(f)}
+// Only the middle copy is read out and reachable by keyboard.
+[...belt.children].forEach((c,j)=>{if(Math.floor(j/6)!==2){c.setAttribute("aria-hidden","true");c.tabIndex=-1}});
+let bw=0,bx=0,held=false,seen=false,off=still,last=0,idle=0,run=false,rest=0;
+const wrap=x=>bw?((x-bw*1.5)%bw+bw)%bw+bw*1.5:x,setX=x=>{bx=x;belt.scrollLeft=x};
+const sizeB=()=>{const f=bw?bx/bw:2;bw=belt.children[6].offsetLeft-belt.children[0].offsetLeft;setX(wrap(f*bw))};
+const busy=()=>held||off||!seen||document.hidden||performance.now()<rest||belt.matches(":hover")&&matchMedia("(hover:hover)").matches||belt.querySelector(":focus-visible");
+const tick=n=>{if(!seen||off){run=false;return}const dt=Math.min(n-last,50);last=n;if(!busy())setX(wrap(bx+dt*.03));requestAnimationFrame(tick)};
+const go=()=>{if(!run&&seen&&!off){run=true;last=performance.now();requestAnimationFrame(tick)}};
+belt.addEventListener("scroll",()=>{const x=belt.scrollLeft;if(Math.abs(x-bx)<2)return;bx=x;rest=performance.now()+1600;clearTimeout(idle);
+ if(x<bw*.4||x>bw*COPIES-belt.clientWidth-bw*.4)setX(wrap(x));else idle=setTimeout(()=>{if(!held)setX(wrap(belt.scrollLeft))},160)},{passive:true});
+belt.addEventListener("touchstart",()=>{held=true},{passive:true});for(const e of["touchend","touchcancel"])belt.addEventListener(e,()=>{held=false;rest=performance.now()+1600},{passive:true});
+let dx=null,moved=0;
+belt.addEventListener("pointerdown",e=>{moved=0;if(e.pointerType==="mouse"&&e.button===0){dx=e.clientX;held=true}});
+addEventListener("pointermove",e=>{if(dx===null)return;const d=e.clientX-dx;moved+=Math.abs(d);dx=e.clientX;if(moved>6)belt.classList.add("drag");setX(wrap(bx-d))});
+const drop=()=>{if(dx===null)return;dx=null;held=false;rest=performance.now()+800;setTimeout(()=>belt.classList.remove("drag"))};addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
+belt.addEventListener("dragstart",e=>e.preventDefault());
+belt.addEventListener("click",e=>{const c=e.target.closest(".fcard");if(!c||moved>6)return;const l=LOOKS[c.dataset.i];
+ for(const n in pick){pick[n]=l[n];sec.querySelector(`input[name=${n}][value="${l[n]}"]`).checked=true}
+ setAod(false);rng.value=l.m;drawTry();sec.scrollIntoView();sec.querySelector("input[name=prov]:checked").focus({preventScroll:true})});
+stopB.addEventListener("click",()=>{off=!off;stopB.textContent=off?"Play":"Pause";go()});
+new IntersectionObserver(a=>{seen=a[0].isIntersecting;go()}).observe(belt);new ResizeObserver(sizeB).observe(belt);sizeB();
+
 const cp=document.getElementById("copy"),cps=document.getElementById("copied");let cpT;
 cp.addEventListener("click",async()=>{let ok=true;try{await navigator.clipboard.writeText("sulyapfaces@gmail.com")}catch(e){ok=false}
  cp.textContent=ok?"Copied":"Select the address to copy";cps.textContent=cp.textContent;clearTimeout(cpT);cpT=setTimeout(()=>{cp.textContent="Copy address";cps.textContent=""},2400)});
@@ -347,6 +419,46 @@ let st=false;
 const suns=()=>{st=false;const de=document.documentElement,max=Math.max(de.scrollHeight-innerHeight,1),p=Math.min(Math.max(scrollY/max,0),1);
  const [x,y]=arcPt(p,120,82,70,A0,A1);nS.setAttribute("cx",x.toFixed(1));nS.setAttribute("cy",y.toFixed(1))};
 suns();addEventListener("scroll",()=>{if(!st){st=true;requestAnimationFrame(suns)}},{passive:true});addEventListener("resize",suns);
+// Scroll scene. Every face has a place in three shapes (loose, ring, wall); scrolling blends from one to the next.
+if(!still){const sf=document.getElementById("flow"),fw=document.getElementById("fworld"),sh=document.getElementById("fshade"),caps=[...sf.querySelectorAll(".fcap")],fb=document.getElementById("flowstop");
+let W=0,H=0,n=0,D=0,R=0,G=0,C=0,Q=0,small=false,top0=0,len=1,its=[],vis=false,on=false,paused=false,t=0,lt=0,q=null,cap=-1;
+let pic=null;const cl=(x,a=0,b=1)=>Math.min(Math.max(x,a),b),ez=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)},mixn=(a,b,k)=>a+(b-a)*k;
+const lay=()=>{const p=fw.parentElement;W=p.clientWidth;H=p.clientHeight;small=W<=820;const m=small?24:36;D=small?Math.min(W*.3,150):Math.min(W*.135,H*.26,190);
+ if(m!==n){n=m;fw.replaceChildren(...Array.from({length:n},(_,i)=>{const e=document.createElement("i"),l=(i%(small?4:6)*2+(i/(small?4:6)|0)*5)%12;e.style.backgroundPosition=`${l%4*100/3}% ${(l/4|0)*50}%`;return e}));its=[...fw.children];if(pic)img()}
+ fw.style.setProperty("--d",D+"px");R=Math.min(W*(small?.4:.33),H*.62);C=small?4:6;Q=n/C;G=small?Math.max(W*.36,H*.125):Math.max(W*.145,H*.2);
+ const b=sf.getBoundingClientRect();top0=b.top+scrollY;len=sf.offsetHeight-innerHeight};
+const img=()=>{if(pic)return pic.then(paint);const m=new Image();m.src="faces.webp";pic=m.decode().catch(()=>{});return pic.then(paint)},paint=()=>{for(const e of its)e.style.backgroundImage="url(faces.webp)"};
+const L=small=>small?14:20;
+const loose=(i,o)=>{const m=L(small);if(i>=m){o[0]=0;o[1]=0;o[2]=-900;o[3]=o[4]=o[5]=0;o[6]=.3;o[7]=0;return}
+ const a=i*2.39996+.5,r=rnd(i),w=t*.0004;
+ if(small){const s=i%2?1:-1;o[0]=((i*.618)%1-.5)*W*1.02;o[1]=s*(.21+.29*((i*.38)%1))*H}else{const k=.66+.4*r;o[0]=Math.cos(a)*W*.5*k;o[1]=Math.sin(a)*H*.5*k}
+ o[0]+=Math.sin(w+i)*14;o[1]+=Math.cos(w*1.2+i*2)*16;o[2]=(rnd(i+50)-.5)*300;o[3]=Math.sin(w+i*3)*12;o[4]=Math.sin(w*.8+i*1.7)*26;o[5]=(rnd(i+90)-.5)*30;o[6]=small?.62:.6+.35*rnd(i+20);o[7]=1};
+const ring=(i,o)=>{const h=n/2,u=i%2,a=(i>>1)/h*Math.PI*2+(u?-1:1)*t*.00022+u*.17,s=Math.min(R*2*Math.PI/h/D*.92,1);
+ o[0]=Math.sin(a)*R;o[1]=(u?.54:-.54)*D*s*1.08+H*(small?.03:.1);o[2]=Math.cos(a)*R;o[3]=0;o[4]=a*180/Math.PI;o[5]=0;o[6]=s;o[7]=.28+.72*cl(Math.cos(a)*.75+.5)};
+const wall=(i,o)=>{const c=i%C,r=i/C|0,T=Q*G,y=(((r+(c%2)*.5)*G+t*.028*(c%2?1:1))%T+T)%T-T/2;
+ o[0]=(c-(C-1)/2)*G;o[1]=y;o[2]=0;o[3]=o[4]=o[5]=0;o[6]=G*.92/D;o[7]=cl((T/2-Math.abs(y))/(G*.55))};
+const A=new Float64Array(8),B=new Float64Array(8),shapes=[loose,ring,wall],near=(a,b)=>{let d=(b-a)%360;return d>180?d-360:d<-180?d+360:d};
+const goal=()=>{const s=(scrollY-top0)/len;return s<0?Math.max(s*len/innerHeight,-1):s<.4?cl((s-.1)/.26):1+cl((s-.54)/.26)};
+const draw=()=>{const e=q<0?1+q:1,k=q<=0?0:q<1?0:q<2?1:2,f=k===2?0:cl(q-k),nx=Math.min(k+1,2);
+ const w=cl(q-1),wz=ez(w),rz=ez(cl(q))*(1-wz);
+ fw.style.transform=`translate3d(${(small?0:-W*.2*wz).toFixed(1)}px,${(-(small?H*.2:0)*wz).toFixed(1)}px,0) rotateX(${(-9*rz+32*wz).toFixed(2)}deg) rotateZ(${(-4*rz-16*wz).toFixed(2)}deg)`;
+ sh.style.opacity=wz.toFixed(3);
+ for(let i=0;i<n;i++){shapes[k](i,A);if(f>0){shapes[nx](i,B);const g=ez(cl(f*1.5-.5*rnd(i+7))),ar=Math.sin(g*Math.PI);
+   A[4]=A[4]+near(A[4],B[4])*g;for(const j of[0,1,2,3,5,6,7])A[j]=mixn(A[j],B[j],g);A[2]+=ar*140*(rnd(i+3)-.3);A[1]-=ar*60*(rnd(i+11)-.2)}
+  if(q<=0){const g=.3+.7*(1-(1-cl(e))**3);A[0]*=g;A[1]*=g}
+  its[i].style.transform=`translate3d(${A[0].toFixed(1)}px,${A[1].toFixed(1)}px,${A[2].toFixed(1)}px) rotateY(${A[4].toFixed(2)}deg) rotateX(${A[3].toFixed(2)}deg) rotateZ(${A[5].toFixed(2)}deg) scale(${(Math.cos(A[4]*Math.PI/180)<0?-A[6]:A[6]).toFixed(3)},${A[6].toFixed(3)})`;
+  its[i].style.opacity=A[7].toFixed(3)}
+ const c=q<.28?0:q>.72&&q<1.25?1:q>1.7?2:-1;if(c!==cap){cap=c;caps.forEach((x,j)=>x.classList.toggle("on",j===c))}};
+const loop=z=>{const d=Math.min(z-lt,50);lt=z;if(!vis){on=false;return}const g=goal(),mv=Math.abs(g-q)>.0005;q=mv?q+(g-q)*(1-Math.exp(-d/110)):g;if(!paused)t+=d;draw();
+ if(paused&&!mv||document.hidden){on=false;return}requestAnimationFrame(loop)};
+const start=()=>{if(vis&&!on&&!document.hidden){on=true;lt=performance.now();requestAnimationFrame(loop)}};
+const init=()=>{lay();q=goal();draw()};init();
+new IntersectionObserver(a=>{if(a[0].isIntersecting)img()},{rootMargin:"100% 0px"}).observe(sf);
+new IntersectionObserver(a=>{vis=a[0].isIntersecting;start()}).observe(sf);
+new ResizeObserver(()=>{lay();draw()}).observe(fw.parentElement);addEventListener("load",lay);
+addEventListener("scroll",start,{passive:true});document.addEventListener("visibilitychange",start);
+fb.addEventListener("click",()=>{paused=!paused;fb.textContent=paused?"Play":"Pause";start()})}
+
 const HF=mkFace(document.getElementById("heroWatch"),["pangasinan"]);HF.look(P[1]);
 const heroF=()=>{const d=new Date(),h=d.getHours(),m=d.getMinutes(),t=h+m/60,day=t>=6&&t<18;HF.time(h*60+m);HF.day=day;return day?(t-6)/12:((t+6)%24)/12};
 const drawHero=f=>put(HF.sun,arc(f),HF.day?"#ffc44b":"#e8eef6",HF.day?13.5:11.25,HF.day?1:0,HF.day?0:2.7,1);
